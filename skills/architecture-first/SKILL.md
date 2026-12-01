@@ -46,7 +46,8 @@ Reuse its internal design only where it fits the new problem.
 
 ## Design gate
 
-Apply the Ponytail ladder only after the trace is complete:
+After tracing the current path, choose the smallest clear change that fully meets
+the request and preserves working behavior outside its scope. Consider these options in order:
 
 1. Start with the working path and evaluate whether its owning seam fits the change.
 2. Reuse a suitable helper or pattern already in the project.
@@ -110,9 +111,9 @@ review below; do not launch a duplicate set of reviewers. This does not replace
 a domain skill's distinct visual or runtime checks.
 
 First review the full diff yourself against the one-sentence design and both
-questions below. Remove unrelated changes you introduced and preserve pre-existing
-and user-owned edits. When staging is authorized, use an explicit allowlist in a
-worktree with protected changes.
+questions below. Remove edits you introduced that are unnecessary to implement or
+verify the request. Preserve pre-existing and user-owned edits. When staging is
+authorized, use an explicit allowlist in a worktree with protected changes.
 
 - **Architecture/spec:** Does the diff preserve the required reference behavior and
   use the best-supported design without scope creep or an unjustified second system?

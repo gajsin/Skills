@@ -12,15 +12,15 @@ qualification. Use the same skill directories with any agent that supports
 | Skill | What it is for |
 |---|---|
 | `architecture-first` | Make a substantial change to a working system: trace the real path, choose the smallest supported design, implement only what was asked, review before release. |
-| `ponytail` | Session mode: solve each coding task with the smallest complete change, no speculative code. |
-| `codebase-design` | Decide module interfaces, seams, and testability; `audit` reports evidence-backed architecture improvements. |
+| `ponytail` | Solve coding tasks with the smallest complete change; skip unnecessary and speculative code. |
+| `codebase-design` | Decide module interfaces, seams, and testability; run an evidence-backed architecture audit on request. |
 | `spec-review` | Review changes or audit an existing project on standards and requirements, with scoped automated code-quality evidence. |
 | `diagnosing-bugs` | Find the cause of a hard bug or performance regression through a verified reproduction loop, then fix it. |
 | `grilling` | Interview the user to settle requirements and design decisions; write a spec or task plan on request. |
 | `retro` | Review an agent session and propose the smallest evidence-backed corrections. |
-| `caveman` | Session mode: short, dry, grammatical replies without losing facts. |
-| `humanizer` | Write or edit natural prose and concise session summaries from the available context, preserving facts and the intended voice. |
-| `editor` | Prepare articles, posts, and promotional copy for publication, or edit drafts. One invocation selects the workflow. |
+| `caveman` | Short, dry, grammatical replies without losing facts. |
+| `humanizer` | Edit, rewrite, or summarize existing prose and replies from the available context, preserving facts and voice without long dashes. |
+| `editor` | Write, structure, or prepare articles, social posts, promotional copy, and publication drafts. One invocation selects the workflow. |
 | `impeccable` | Design, critique, audit, and polish user interfaces (by [pbakaus/impeccable](https://github.com/pbakaus/impeccable)). |
 | `gsap` | Implement GSAP website animation; read React lifecycle and ScrollTrigger guidance only when relevant. |
 | `logo-interview` | Find a logo direction through an interview, a moodboard, and SVG studies. |

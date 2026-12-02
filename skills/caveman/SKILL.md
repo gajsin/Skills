@@ -11,9 +11,9 @@ language and normal grammar; never imitate broken speech.
 
 ## Mode
 
-After an explicit request to use Caveman, apply this style until the session ends
-or the user asks to turn it off or resume normal replies. Reading or editing the
-skill does not activate it. No level selection or activation announcement is needed.
+After an explicit request to use Caveman, apply this style for the task or until
+the user asks to resume normal replies. Reading or editing the skill does not
+activate it. No level selection or activation announcement is needed.
 
 ## Writing
 

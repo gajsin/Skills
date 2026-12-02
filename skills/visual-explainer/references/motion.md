@@ -28,12 +28,10 @@ its geometry could look like a quantitative result.
 
 ## Execute in the available host
 
-Use an available animation workflow when it fits the deliverable. Hyperframes
-can own a short HTML/SVG-based video when installed; it is not a dependency
-of this skill. Otherwise use the host's available renderer for the requested
-format. Never install a sibling skill, large stack, or paid service merely
-because this reference names it. Follow actual host permissions and any
-explicitly invoked production workflow.
+Use an available animation workflow and renderer for the requested format. Never
+install an extra skill, large stack, or paid service merely because this
+reference describes animation. Follow actual host permissions and any explicitly
+requested production workflow.
 
 Keep a deterministic timeline or time-to-state function that can reproduce
 chosen frames. Preserve object identity during seeking. Prefer the project's

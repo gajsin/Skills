@@ -90,7 +90,7 @@ Routing:
 
 After init writes PRODUCT.md, resume without rerunning `impeccable context`; init loads the native platform reference itself when the platform it recorded is `ios`, `android`, or `adaptive`.
 
-**Pin / Unpin:** `"<skill-base-dir>/scripts/impeccable" pin <pin|unpin> <command>` creates or removes a standalone shortcut where the host supports it. Report the script's result concisely; relay stderr verbatim on error.
+**Pin / Unpin:** `<resolved launcher> pin <pin|unpin> <command>` creates or removes a standalone shortcut where the host supports it. Report the script's result concisely; relay stderr verbatim on error.
 
 **Detector:** Use the resolved launcher with `detect [target]` when the context requests a final scan or the workflow calls for one and no working detector hook is active. For any `impeccable hooks` request, load [reference/hooks.md](reference/hooks.md). The `status` command shows configuration, which by itself does not confirm an automatic hook.
 

@@ -59,10 +59,10 @@ After: «Исправили ошибку, модульные тесты прош
 
 Do not compress this into «Всё проверили» or «Готово к выпуску».
 
-### Explicit no-dash request
+### Removing long dashes
 
 Source: «Сначала готовим ТЗ — потом пишем код. Проверка занимает 10–12 минут».
-The user asks to remove long rhetorical dashes while preserving numeric ranges.
+Remove long dashes in editable prose while preserving numeric ranges.
 
 After: «Сначала готовим ТЗ, потом пишем код. Проверка занимает 10–12 минут».
 

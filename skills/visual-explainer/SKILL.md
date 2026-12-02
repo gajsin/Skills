@@ -99,7 +99,7 @@ Never label a renamed raster file as SVG or promise an export not produced.
 Read [motion.md](references/motion.md). Define what movement explains before
 animating it. Reuse an available host animation workflow and its renderer; follow
 its approval and verification rules. No specific commercial tool, account,
-operating system, or installed sibling skill is required for static illustrations.
+operating system, or external animation package is required for static illustrations.
 If a requested export cannot be produced, state the missing capability and the
 actual artifact available instead of treating a preview as the finished export.
 

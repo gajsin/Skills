@@ -30,13 +30,13 @@ every workflow.
 | `grilling` | Project requirements or consequential decisions are unclear | Adaptive interview, agreed scope and acceptance criteria | No implementation; save a specification or plan only when requested |
 | `architecture-first` | Changing a substantial part of an existing system | Traced behavior, minimal design, authorized implementation and review | Only the requested stage and change; not a mandatory process for every small edit |
 | `codebase-design` | Module interfaces, dependency seams, or testability need a decision | Interface proposals; an evidence-backed architecture audit | Audit/proposals do not implement themselves |
-| `ponytail` | Keep coding changes minimal and complete | Session mode for simpler implementation | Does not remove required behavior, quality, states, or checks |
+| `ponytail` | Keep coding changes minimal and avoid unnecessary code | Simpler implementation without speculative additions | Does not remove required behavior, quality, states, or checks |
 | `spec-review` | Review changes or audit an existing project | Separate Standards and Spec findings plus scoped tool evidence | No unrequested fixes or project dependency changes; report missing checks explicitly |
 | `diagnosing-bugs` | A hard bug or performance regression has an unknown cause | Reproduction loop, root cause, focused fix and regression evidence | Fix only when authorized. Otherwise report the diagnosis or the missing evidence |
 | `retro` | An agent session produced avoidable failures | Evidence, causes, and proposed corrections | Report/proposals; no automatic rule, hook, or memory edits |
-| `caveman` | Short, dry, grammatical agent replies | Session mode for concise wording | Preserves requested depth, facts, uncertainty, and required outputs |
-| `humanizer` | Write, edit, or summarize prose from supplied facts and context | Natural text in the intended voice | No setup form; preserve relevant facts and material limits; only authorized file edits |
-| `editor` | Prepare an article, post, or promotional copy, or edit a draft for publication | Chooses the relevant workflow and delivers the requested draft, outline, or review | Uses the project voice when known; no mandatory setup, no automatic publication; UI microcopy stays with Impeccable |
+| `caveman` | Short, dry, grammatical agent replies | Concise wording for the task or session | Preserves requested depth, facts, uncertainty, and required outputs |
+| `humanizer` | Edit, rewrite, or summarize existing prose, replies, or session notes | Natural text in the intended voice without long dashes | No setup form; preserve relevant facts and limits; not for publication structure or editorial policies |
+| `editor` | Write, structure, or prepare an article, post, promotional copy, or publication draft | Selects the publication workflow and delivers the requested draft, outline, or review | Uses `.agents/redpolitika.md` when present; no long dashes; no automatic publication; UI microcopy and routine replies stay outside |
 | `impeccable` | Build, assess, or refine a UI | Selects and combines methods from one request | Review requests produce findings and may save review artifacts; improvement requests apply and verify fixes within scope |
 | `gsap` | GSAP is selected for a website animation | Scoped implementation; React and ScrollTrigger references loaded as needed | No migration of a suitable stack or dependency installation merely because the skill was invoked |
 | `logo-interview` | Find a logo direction through an interview and visual comparison | Agreed brief, viewed moodboard/direction, authorized studies or exports | Preserve originals and decision levels; no automatic site changes |
@@ -93,6 +93,11 @@ the reviewer's work on requirements, architecture, and behavior.
 - **Impeccable + GSAP:** Impeccable handles visual intent and UI quality. GSAP
   handles the selected animation technology and loads its React and ScrollTrigger
   references when needed; it does not force GSAP onto another suitable stack.
+- **Editor vs Humanizer:** Editor owns creating and structuring publications
+  (articles, social posts, promotional pages, publication drafts, and
+  `.agents/redpolitika.md`). Humanizer owns editing, rewriting, and summarizing
+  existing prose, replies, messages, and session notes without setup or editorial
+  templates. Neither uses long dashes (`—`) in editable prose.
 - **Caveman + Humanizer:** Caveman shortens replies and requested prose while
   preserving meaning and the appropriate tone. Humanizer makes the wording natural
   for its reader. A warm or detailed document remains warm or detailed when requested;
@@ -125,8 +130,8 @@ is an optional project-supplied Latin display face, not a bundled dependency.
 All artwork is authored directly as SVG geometry and text. Imagegen and other
 image-generation services are outside this workflow. PNG is a raster export of
 the SVG using an available renderer; the SVG master remains editable. Static
-work does not require Hyperframes. Animation is a requested branch and needs an
-available renderer for video export.
+illustrations require no extra animation package. Animation is a requested branch
+and needs an available renderer for video export.
 
 ## Writing without extra setup
 
@@ -189,7 +194,8 @@ Agent SDK, invoke each skill in a separate turn when it is needed.
 
 A possible feature sequence is interview → interface design if needed →
 implementation → review. Use only the stages needed for the task.
-Use `$caveman` or `$ponytail` as session modes where useful; `off` ends either mode.
+Use `$caveman` or `$ponytail` whenever you want concise replies or minimal code;
+ask for normal replies or depth whenever you want to switch back.
 
 ## Verification limits
 

@@ -35,14 +35,15 @@ Reuse its internal design only where it fits the new problem.
 - Reproduce the reported failure before fixing it when reproduction is safe and
   possible. Reuse an existing regression check or add one that fails for the real
   reason when changed behavior needs coverage. If reproduction is unavailable, name
-  the missing evidence and choose the best available verification. When
-  diagnosing-bugs is active for this bug, reuse its feedback loop and honor its
-  stop condition when no loop can be built; do not create a second loop.
+  the missing evidence and choose the best available verification. When an active
+  debugging workflow has already built a reproduction loop for this bug, reuse
+  that loop and honor its stop condition; do not create a second loop.
 - Test one hypothesis at a time. Remove abandoned experimental code before testing
   the next hypothesis.
-- Before a third failed hypothesis, stop editing, remove only your failed
-  experimental changes, and trace the reference path again. Preserve pre-existing
-  and user-owned changes. More patches are not more evidence.
+- Before a third failed hypothesis during unguided edits (without a systematic
+  diagnostic loop), stop editing, remove only your failed experimental changes,
+  and trace the reference path again. Preserve pre-existing and user-owned
+  changes. More patches are not more evidence.
 
 ## Design gate
 
@@ -106,9 +107,9 @@ existing coverage where it verifies the failure path.
 
 ## Review and release gate
 
-When spec-review is also invoked for this change, use it for the standards/spec
-review below; do not launch a duplicate set of reviewers. This does not replace
-a domain skill's distinct visual or runtime checks.
+When a separate standards/spec review is already active for this change, use it
+for the review below; do not launch a duplicate set of reviewers. This does not
+replace distinct domain visual or runtime checks.
 
 First review the full diff yourself against the one-sentence design and both
 questions below. Remove edits you introduced that are unnecessary to implement or

@@ -11,8 +11,8 @@ efficient about the solution, never careless about understanding or finishing it
 
 ## Mode
 
-Active for the session after explicit invocation, until the user asks to turn it off,
-"stop ponytail", or "normal mode". Default: **full**.
+Active for the requested task (or current session when requested) until the user
+asks to return to normal depth. Default: **full**.
 Switch to `lite`, `full`, or `ultra` when requested. Reading or editing this skill is not activation.
 
 ## Before editing
@@ -26,7 +26,8 @@ the owning seam; inspect affected callers before changing shared code.
 
 Take the first option that satisfies the requirements:
 
-1. Skip speculative features, options, and flexibility.
+1. Skip speculative features, options, and flexibility. If the request can be
+   satisfied cleanly without new code, do not write code.
 2. Reuse a suitable project helper, component, or established pattern.
 3. Use the standard library or native platform.
 4. Use a suitable dependency already installed. Do not add a package for a few lines.
@@ -59,7 +60,7 @@ or concrete remaining risk.
 Report the result, relevant verification, and material limits concisely. Give the
 detail the user requested. This mode limits implementation complexity, not the
 thoroughness of the work, requested explanation, or the quality, states, and
-checks required by an active domain skill such as Impeccable or GSAP.
+checks required by any active domain workflow.
 
 ## Levels
 

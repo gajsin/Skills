@@ -35,7 +35,7 @@ every workflow.
 | `diagnosing-bugs` | A hard bug or performance regression has an unknown cause | Reproduction loop, root cause, focused fix and regression evidence | Fix only when authorized. Otherwise report the diagnosis or the missing evidence |
 | `retro` | An agent session produced avoidable failures | Evidence, causes, and proposed corrections | Report/proposals; no automatic rule, hook, or memory edits |
 | `caveman` | Short, dry, grammatical agent replies | Concise wording for the task or session | Preserves requested depth, facts, uncertainty, and required outputs |
-| `humanizer` | Edit, rewrite, or summarize existing prose, replies, or session notes | Natural text in the intended voice without long dashes | No setup form; preserve relevant facts and limits; not for publication structure or editorial policies |
+| `humanizer` | Edit, rewrite, summarize prose, or draft a reply from supplied facts and conversation | Natural text in the intended voice without long dashes | No setup form; preserve relevant facts and limits; not for publication structure or editorial policies |
 | `editor` | Write, structure, or prepare an article, post, promotional copy, or publication draft | Selects the publication workflow and delivers the requested draft, outline, or review | Uses `.agents/redpolitika.md` when present; no long dashes; no automatic publication; UI microcopy and routine replies stay outside |
 | `impeccable` | Build, assess, or refine a UI | Selects and combines methods from one request | Review requests produce findings and may save review artifacts; improvement requests apply and verify fixes within scope |
 | `gsap` | GSAP is selected for a website animation | Scoped implementation; React and ScrollTrigger references loaded as needed | No migration of a suitable stack or dependency installation merely because the skill was invoked |
@@ -95,9 +95,10 @@ the reviewer's work on requirements, architecture, and behavior.
   references when needed; it does not force GSAP onto another suitable stack.
 - **Editor vs Humanizer:** Editor owns creating and structuring publications
   (articles, social posts, promotional pages, publication drafts, and
-  `.agents/redpolitika.md`). Humanizer owns editing, rewriting, and summarizing
-  existing prose, replies, messages, and session notes without setup or editorial
-  templates. Neither uses long dashes (`—`) in editable prose.
+  `.agents/redpolitika.md`). Humanizer owns editing, rewriting, summarizing, and
+  drafting replies, messages, and session notes from supplied facts or
+  conversation without setup or editorial templates. Neither uses long dashes
+  (`—`) in editable prose.
 - **Caveman + Humanizer:** Caveman shortens replies and requested prose while
   preserving meaning and the appropriate tone. Humanizer makes the wording natural
   for its reader. A warm or detailed document remains warm or detailed when requested;

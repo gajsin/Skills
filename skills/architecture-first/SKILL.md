@@ -36,8 +36,9 @@ Reuse its internal design only where it fits the new problem.
   possible. Reuse an existing regression check or add one that fails for the real
   reason when changed behavior needs coverage. If reproduction is unavailable, name
   the missing evidence and choose the best available verification. When an active
-  debugging workflow has already built a reproduction loop for this bug, reuse
-  that loop and honor its stop condition; do not create a second loop.
+  debugging workflow requires stopping if no reproduction loop can be built,
+  honor that stop condition; when it has already built a reproduction loop for
+  this bug, reuse that loop and do not create a second one.
 - Test one hypothesis at a time. Remove abandoned experimental code before testing
   the next hypothesis.
 - Before a third failed hypothesis during unguided edits (without a systematic

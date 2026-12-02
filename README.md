@@ -19,7 +19,7 @@ qualification. Use the same skill directories with any agent that supports
 | `grilling` | Interview the user to settle requirements and design decisions; write a spec or task plan on request. |
 | `retro` | Review an agent session and propose the smallest evidence-backed corrections. |
 | `caveman` | Short, dry, grammatical replies without losing facts. |
-| `humanizer` | Edit, rewrite, or summarize existing prose and replies from the available context, preserving facts and voice without long dashes. |
+| `humanizer` | Edit, rewrite, summarize, or draft replies and short prose from supplied facts or conversation, preserving facts and voice without long dashes. |
 | `editor` | Write, structure, or prepare articles, social posts, promotional copy, and publication drafts. One invocation selects the workflow. |
 | `impeccable` | Design, critique, audit, and polish user interfaces (by [pbakaus/impeccable](https://github.com/pbakaus/impeccable)). |
 | `gsap` | Implement GSAP website animation; read React lifecycle and ScrollTrigger guidance only when relevant. |

@@ -72,6 +72,9 @@ The Claude Code paths above are for local sessions. SSH sessions use the remote
 home folder. Cloud sessions can load skills from the checked-out project.
 [Desktop skills](https://code.claude.com/docs/en/desktop#use-skills)
 
+For a workflow that keeps skills in sync across agents, see
+[Sharing skills across Codex, Claude Code, and Antigravity (in Russian)](https://gajsin.tech/articles/obshchie-skilly-dlya-vseh-agentov).
+
 `gsap` replaces `gsap-react` and `gsap-scrolltrigger`. Install the complete new
 `gsap/` directory, verify it is available, then remove those two old directories
 from your personal skills location. Copying a new pack alone does not remove them.

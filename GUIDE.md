@@ -18,8 +18,9 @@ every workflow.
   skills ask for explicit use. In CLI, use `/skills reload` after changing an
   installation. CLI 1.5.16 and later also discover `~/.agents/skills/`, with
   same-named skills under `~/.gemini/` taking precedence.
-- Instructions are English; interviews, explanations, and deliverables use the
-  user's requested language.
+- The main `SKILL.md` files are in English. Some supporting materials, including
+  Editor's guides, are in Russian. Use the user's requested language for
+  interviews, explanations, and deliverables.
 - Load supporting references only for the requested branch. Invoking every skill spends
   more context and can mix incompatible deliverables; it does not improve every task.
 
@@ -36,11 +37,11 @@ every workflow.
 | `retro` | An agent session produced avoidable failures | Evidence, causes, and proposed corrections | Report/proposals; no automatic rule, hook, or memory edits |
 | `caveman` | Short, dry, grammatical agent replies | Concise wording for the task or session | Preserves requested depth, facts, uncertainty, and required outputs |
 | `humanizer` | Edit, rewrite, summarize prose, or draft a reply from supplied facts and conversation | Natural text in the intended voice without long dashes | No setup form; preserve relevant facts and limits; not for publication structure or editorial policies |
-| `editor` | Write, structure, or prepare an article, post, promotional copy, or publication draft | Selects the publication workflow and delivers the requested draft, outline, or review | Uses `.agents/redpolitika.md` when present; no long dashes; no automatic publication; UI microcopy and routine replies stay outside |
+| `editor` | Write, structure, review, or edit a publication draft, or work on editorial policy | Selects the publication workflow and delivers the requested draft, outline, review, or policy | Uses `.agents/redpolitika.md` when present; no long dashes; no automatic publication; UI microcopy and routine replies stay outside |
 | `impeccable` | Build, assess, or refine a UI | Selects and combines methods from one request | Review requests produce findings and may save review artifacts; improvement requests apply and verify fixes within scope |
 | `gsap` | GSAP is selected for a website animation | Scoped implementation; React and ScrollTrigger references loaded as needed | No migration of a suitable stack or dependency installation merely because the skill was invoked |
 | `logo-interview` | Find a logo direction through an interview and visual comparison | Agreed brief, viewed moodboard/direction, authorized studies or exports | Preserve originals and decision levels; no automatic site changes |
-| `visual-explainer` | Explain an idea through an authored SVG illustration or diagram | Editable SVG and requested exports in the bundled monochrome design; animation when requested | No image-generation services or bitmap wrappers; no automatic UI changes or video production |
+| `visual-explainer` | Explain an idea or compare data with an SVG illustration, diagram, or chart | Editable SVG and requested exports in the bundled monochrome design; animation when requested | No image-generation services or bitmap wrappers; no automatic UI changes or video production |
 | `model-provider-qualification` | Add or change an LLM model/provider route | Compatibility evidence, faithful canaries, qualification verdict | Scoped tests/integration; paid calls need existing authorization or an agreed cap; no automatic full paid run or deployment |
 
 ## Engineering skills with different jobs
@@ -51,8 +52,9 @@ every workflow.
 - **Codebase Design — where behavior belongs and what callers see.** Explore an
   interface or seam when that decision is unresolved. It supports Architecture
   First; it does not require a parallel redesign or new abstraction.
-- **Ponytail — how much mechanism is necessary.** A session mode, not an extra
-  design or review pass. Apply its smallest-complete-solution rule throughout.
+- **Ponytail — how much mechanism is necessary.** Choose the smallest complete
+  solution for the current task. Extend this mode to the whole session only
+  on request. It adds no separate design or review step.
 - **Spec Review — whether the changes satisfy standards and the request.** It
   can inspect the current agent's work, someone else's diff, or an existing project.
   It does not need to have led the implementation.
@@ -74,12 +76,13 @@ including when there are no changes. A change review keeps the requested diff as
 its boundary. The user does not need to name Crapper, Dryer, or Mutator.
 
 Spec Review accounts for their applicable evidence and reports what ran, what did
-not, and why. Tool setup uses a dedicated cache, not project dependencies. Crapper
-and Dryer inspect code; Mutator site discovery is separate from executing mutation
-tests. The supplied runtime includes native Windows compatibility and retains the
-upstream POSIX behavior. Actual execution uses an independent snapshot and the
-project's verified test command. A scan, missing
-coverage, a metric, or an exit code does not establish correctness. Tools supplement
+not, and why. [Automated checks](skills/spec-review/references/automated-checks.md)
+require Python 3.11+. Initial setup downloads tools into a separate user cache
+and leaves project dependencies unchanged. Crapper and Dryer inspect code.
+Mutator can identify mutation sites without running mutation tests. The bundled
+patch supports native Windows execution and preserves upstream POSIX behavior.
+Mutation tests use an independent snapshot and the project's verified test command.
+A scan, missing coverage, a metric, or an exit code does not establish correctness. Tools supplement
 the reviewer's work on requirements, architecture, and behavior.
 
 ## Other overlaps
@@ -93,12 +96,11 @@ the reviewer's work on requirements, architecture, and behavior.
 - **Impeccable + GSAP:** Impeccable handles visual intent and UI quality. GSAP
   handles the selected animation technology and loads its React and ScrollTrigger
   references when needed; it does not force GSAP onto another suitable stack.
-- **Editor vs Humanizer:** Editor owns creating and structuring publications
-  (articles, social posts, promotional pages, publication drafts, and
-  `.agents/redpolitika.md`). Humanizer owns editing, rewriting, summarizing, and
-  drafting replies, messages, and session notes from supplied facts or
-  conversation without setup or editorial templates. Neither uses long dashes
-  (`—`) in editable prose.
+- **Editor and Humanizer** can both edit a draft. Use Editor to prepare an
+  article, post, or promotional page for publication, review its structure, or
+  work on editorial policy. Use Humanizer to make wording sound natural while
+  preserving facts and voice, summarize text, or draft replies and session notes.
+  Both avoid long dashes (`—`) in editable prose.
 - **Caveman + Humanizer:** Caveman shortens replies and requested prose while
   preserving meaning and the appropriate tone. Humanizer makes the wording natural
   for its reader. A warm or detailed document remains warm or detailed when requested;

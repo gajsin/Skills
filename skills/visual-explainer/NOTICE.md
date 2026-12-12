@@ -1,4 +1,4 @@
-# Third-party font notice
+# Font and artwork notices
 
 The skill instructions are MIT licensed. The bundled, unmodified Martian Mono
 variable webfont is separately licensed under SIL Open Font License 1.1; see
@@ -10,5 +10,8 @@ variable webfont is separately licensed under SIL Open Font License 1.1; see
 - Palette and typography reference: https://gajsin.tech/design-system
 
 St Marie Thin is named as an optional project-supplied typeface and is not
-distributed by this skill. No reference artwork, logo, or website content is
-bundled. Generated explanations should contain the current user's subject.
+distributed by this skill.
+
+The [reference gallery](references/gallery.md) contains 38 examples in four
+PNG files. The original artwork and marks retain their existing rights.
+Generated explanations should contain the current user's subject.

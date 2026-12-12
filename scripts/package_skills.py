@@ -89,7 +89,6 @@ def build_bundle(repo_root, output):
                     for line in (repo_root / 'GUIDE.md').read_text(encoding='utf-8').splitlines(True))
     readme = f'''# Agent Skills
 
-Reusable English instructions; agents should respond in the user's language.
 Copy each complete directory you want from `skills/` into the skill directory for
 your agent. Keep its license, references, and helpers together.
 
@@ -100,7 +99,7 @@ your agent. Keep its license, references, and helpers together.
 These are original skills and attributed adaptations, not a claim that every skill
 was written from scratch. The root LICENSE covers the pack-owned README and
 packaging material. Each skill retains its own license; this bundle does not
-relicense third-party work. Linked external images and material retain their rights.
+relicense third-party work. Bundled reference images and linked material retain their rights.
 Impeccable may download its official engine with checksum verification on first use.
 
 Personal global instructions, internal reports, caches, and Git history are excluded.

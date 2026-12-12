@@ -15,16 +15,16 @@ qualification. Use the same skill directories with any agent that supports
 | `ponytail` | Solve coding tasks with the smallest complete change; skip unnecessary and speculative code. |
 | `codebase-design` | Decide module interfaces, seams, and testability; run an evidence-backed architecture audit on request. |
 | `spec-review` | Review changes or audit an existing project on standards and requirements, with scoped automated code-quality evidence. |
-| `diagnosing-bugs` | Find the cause of a hard bug or performance regression through a verified reproduction loop, then fix it. |
+| `diagnosing-bugs` | Reproduce a hard bug or performance regression and trace its cause. Apply a fix only when authorized. |
 | `grilling` | Interview the user to settle requirements and design decisions; write a spec or task plan on request. |
 | `retro` | Review an agent session and propose the smallest evidence-backed corrections. |
 | `caveman` | Short, dry, grammatical replies without losing facts. |
 | `humanizer` | Edit, rewrite, summarize, or draft replies and short prose from supplied facts or conversation, preserving facts and voice without long dashes. |
-| `editor` | Write, structure, or prepare articles, social posts, promotional copy, and publication drafts. One invocation selects the workflow. |
+| `editor` | Write, structure, review, or edit articles, social posts, and promotional copy for publication. One invocation selects the workflow. |
 | `impeccable` | Design, critique, audit, and polish user interfaces (by [pbakaus/impeccable](https://github.com/pbakaus/impeccable)). |
 | `gsap` | Implement GSAP website animation; read React lifecycle and ScrollTrigger guidance only when relevant. |
 | `logo-interview` | Find a logo direction through an interview, a moodboard, and SVG studies. |
-| `visual-explainer` | Author SVG illustrations and diagrams directly in code, without image-generation services; use the bundled monochrome design and animate when requested. |
+| `visual-explainer` | Draw SVG illustrations, diagrams, and data charts in the bundled monochrome style without image-generation services. Animate on request. |
 | `model-provider-qualification` | Qualify an LLM model and provider route with cheap canaries before a paid pipeline run. |
 
 How the close neighbours differ and how to combine skills: [GUIDE.md](GUIDE.md).
@@ -92,6 +92,8 @@ Review your existing rules before replacing them.
 | Claude Code | `~/.claude/CLAUDE.md` |
 
 Impeccable downloads its official engine, with checksum verification, on first use.
+Spec Review's [automated checks](skills/spec-review/references/automated-checks.md)
+require Python 3.11+ and network access for initial setup.
 
 ## Release archive
 
@@ -117,7 +119,8 @@ the relevant fields in the same commit. For a new skill, add a complete card in
 the desired position, the skill, its license, and its provenance. When removing
 or renaming a skill, update the card to match.
 
-Before pushing, run:
+Before pushing, run the tests and build the release manifest with Python 3.10+ and Git.
+The release workflow uses Python 3.12.
 
 ```sh
 python -m unittest discover -s scripts -p 'test_*.py'
@@ -134,7 +137,7 @@ with a journal reads Git history. Later releases keep existing entries and add
 the relevant commits since the previous release, including catalogue changes.
 Verify the released manifest and archive after the workflow succeeds.
 
-Build the source archive with Python 3 (standard library only):
+To build just the source archive, use Python 3.9+ (standard library only).
 
 ```sh
 python scripts/package_skills.py --output dist/gajsin-skills.zip
@@ -158,8 +161,8 @@ repository.
 | impeccable | Apache-2.0; embedded references keep their MIT notices | Adapted from [pbakaus/impeccable](https://github.com/pbakaus/impeccable) and credited sources |
 
 Every skill directory contains its license and notices; keep them when you copy or
-redistribute a skill. `scripts/` is MIT. Linked reference images and articles keep
-their own rights.
+redistribute a skill. `scripts/` is MIT. The [bundled visual references](skills/visual-explainer/references/gallery.md)
+and linked articles retain their own rights.
 
 Visual Explainer bundles Martian Mono separately under OFL-1.1; keep its
 [font notice](skills/visual-explainer/NOTICE.md) and `assets/fonts/OFL.txt`.

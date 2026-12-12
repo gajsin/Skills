@@ -69,7 +69,8 @@ When designing an interface, ask:
 
 Good interfaces make testing natural:
 
-1. **Accept dependencies, don't create them.**
+1. **Pass in dependencies when callers or tests need to substitute them.**
+   Reuse an existing interface when it already provides that control.
 
    ```typescript
    // Testable
@@ -81,13 +82,14 @@ Good interfaces make testing natural:
    }
    ```
 
-2. **Return results, don't produce side effects.**
+2. **Prefer return values for pure calculations.** Preserve effects callers rely
+   on, such as updating the supplied object, and test them through the public interface.
 
    ```typescript
    // Testable
    function calculateDiscount(cart): Discount {}
 
-   // Hard to test
+   // When callers expect an in-place update
    function applyDiscount(cart): void {
      cart.total -= discount;
    }

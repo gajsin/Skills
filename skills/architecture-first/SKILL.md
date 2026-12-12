@@ -65,7 +65,9 @@ Meet the confirmed roadmap and production constraints without implementing futur
 features outside the requirements. Avoid temporary architecture that a known next
 step must discard.
 
-A different architecture is valid when a concrete comparison shows that it materially
+If a local fix meets the requirements, keep working code outside that fix intact.
+Report unrelated design improvements separately. Within scope, change the
+architecture only when a concrete comparison shows that it materially
 improves correctness, simplicity, maintainability, safety, or operating cost while
 preserving the requested behavior. State the alternatives and tradeoffs before
 implementation. Use the better design directly when the difference is small and

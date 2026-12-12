@@ -64,12 +64,10 @@ ask for the real information or a sample; recommend how to provide or check it,
 never an invented factual answer. Avoid a predetermined architecture. Each answer
 should narrow or expand the next questions.
 
-Use the available structured question tool with selectable answers and respect its limits. If it is unavailable, ask in chat.
-
-Without a native question tool, use plain chat and explain each question's purpose.
-Include a recommendation and alternatives for choices; request real information for
-facts without suggesting what the fact should be. Wait for answers before advancing
-dependent branches. A tool returning immediately, or elapsed time, is not an answer.
+Use the structured question tool when available. Respect its limits and offer
+selectable options for decisions. If the tool is unavailable, ask in chat.
+Wait for answers before advancing dependent branches. A tool returning
+immediately, or elapsed time, is not an answer.
 Do useful factual investigation while waiting when it does not depend on that answer.
 
 ## Finish and optional documents

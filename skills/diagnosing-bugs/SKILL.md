@@ -19,9 +19,7 @@ If the redacted output is not enough to diagnose the bug, say so and ask the use
 
 ## Phase 1: Build a feedback loop
 
-**This is the skill.** Everything else is mechanical. If you have a **tight** pass/fail signal for the bug (one that goes red on _this_ bug), you will find the cause; bisection, hypothesis-testing, and instrumentation all just consume it. If you don't have one, no amount of staring at code will save you.
-
-Spend disproportionate effort here. **Be aggressive. Be creative. Refuse to give up.**
+Build a repeatable check that detects the exact symptom the user reported. Use it to test each suspected cause.
 
 ### Ways to construct one, in roughly this order
 
@@ -35,8 +33,6 @@ Spend disproportionate effort here. **Be aggressive. Be creative. Refuse to give
 8. **Bisection harness.** If the bug appeared between two known states (commit, dataset, version), automate "boot at state X, check, repeat" so you can `git bisect run` it.
 9. **Differential loop.** Run the same input through old-version vs new-version (or two configs) and diff outputs.
 10. **Human-in-the-loop script.** Last resort. Resolve `<skill-dir>` to the directory containing this SKILL.md. In PowerShell run `& "<skill-dir>/scripts/hitl-loop.template.ps1" -Steps "reproduction steps" -Symptom "exact symptom"`. In Bash run `bash "<skill-dir>/scripts/hitl-loop.template.sh" "reproduction steps" "exact symptom"`. These scripts record a human yes/no observation and exit 1 when the symptom occurs, 0 when it does not, or 2 when no verdict is available. They do not automate the product or prove the symptom independently.
-
-Build the right feedback loop, and the bug is 90% fixed.
 
 ### Tighten the loop
 
@@ -88,7 +84,7 @@ Do not proceed until you have reproduced **and** minimised.
 
 ## Phase 3: Hypothesise
 
-If the reproduction already isolates the cause, state the evidence and proceed to Phase 5. Otherwise rank the plausible causes and consider what would distinguish them. A reproduced symptom alone does not establish its cause.
+If the reproduction already isolates the cause, state the evidence and skip Phase 4. Otherwise rank the plausible causes and consider what would distinguish them. A reproduced symptom alone does not establish its cause.
 
 Each hypothesis must be **falsifiable**: state the prediction it makes.
 
@@ -114,7 +110,7 @@ Tool preference:
 
 ## Phase 5: Fix + regression test
 
-Enter this phase only when a fix is authorized. For diagnosis only, clean up your authorized temporary diagnostics, report the reproduction and cause with evidence, and stop before changing the product or adding regression tests.
+For diagnosis only, go directly to Phase 6 without changing the product or adding regression tests. Apply a fix only with authorization and a confirmed cause.
 
 Write the regression test **before the fix**, but only if there is a **correct seam** for it.
 
@@ -126,16 +122,18 @@ If a correct seam exists:
 
 1. Turn the minimised repro into a failing test at that seam.
 2. Watch it fail. If you use a deliberate mutation to check the test's sensitivity, compare against a pristine copy to verify that the mutation landed. An injected failure does not replace reproduction of the original bug.
-3. Apply the fix.
-4. Watch it pass.
-5. Re-run the Phase 1 feedback loop against the original (un-minimised) scenario.
 
-## Phase 6: Cleanup
+Apply the fix. Run the regression test if available, then re-run the original (un-minimised) scenario before removing the reproduction harness.
 
-Required before declaring done:
+## Phase 6: Cleanup and report
 
-- [ ] Original repro no longer reproduces (re-run the Phase 1 loop)
-- [ ] Regression test passes (or absence of seam is documented)
-- [ ] All `[DEBUG-...]` instrumentation removed (`grep` the prefix)
-- [ ] Throwaway prototypes and harnesses deleted; retain intentional regression checks
-- [ ] The confirmed cause is stated in the final report, and in the commit / PR message when one is created
+On every exit, remove your temporary diagnostics, prototypes, and harnesses. Check for your `[DEBUG-...]` prefix and keep intentional regression tests.
+
+Report how to reproduce the bug and what confirms the cause. If either is unconfirmed, report what you tried and what evidence is missing. For diagnosis only, stop here.
+
+After an authorized fix, verify the following before claiming success.
+
+- [ ] The original scenario no longer shows the symptom. For intermittent failures, compare failure rates under the same conditions and report counts and remaining uncertainty.
+- [ ] The regression test passes or the lack of a suitable test seam is documented.
+
+Include the confirmed cause in the commit or PR message when one is created.
